@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>SOMLT Certificate Portal — Family Worship Experience Int'l</title>
+<title>SOMLT 2026 Advance Course Certificates — Family Worship Experience Int'l</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'Segoe UI', Arial, sans-serif; background: #f4f6f9; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem 1rem; }
@@ -53,7 +53,7 @@
 
 <div class="header">
   <div class="org">Family Worship Experience Int'l</div>
-  <h1>Certificate Download Portal</h1>
+  <h1>2026 Advance Course Certificates</h1>
   <p>Enter your admission number to download your certificate</p>
 </div>
 
@@ -68,7 +68,7 @@
 
   <div id="sec-verify">
     <label for="adm-input">Admission Number</label>
-    <input type="text" id="adm-input" placeholder="e.g. SOMLT/BC/26/119" />
+    <input type="text" id="adm-input" placeholder="e.g. SOMLT/AC/26/080" />
     <button class="btn" id="verify-btn" onclick="verify()">&#10004; Verify &amp; Continue</button>
     <div class="msg" id="msg"></div>
   </div>
@@ -87,10 +87,10 @@
     <div class="dl-section">
       <div class="trophy">&#127941;</div>
       <h2>Congratulations, <span id="grad-fname"></span>!</h2>
-      <p>Your certificate is ready to download.</p>
+      <p>Your 2026 Advance Course certificate is ready to download.</p>
       <button class="btn" id="dl-btn" onclick="downloadCert()">&#11015; Download My Certificate</button>
       <div class="msg" id="dl-msg"></div>
-      <p style="margin-top:1rem;font-size:12px;color:#aaa">SOMLT Basic Course &middot; May 2026</p>
+      <p style="margin-top:1rem;font-size:12px;color:#aaa">SOMLT Advance Course &middot; August 2026</p>
     </div>
   </div>
 </div>
@@ -170,13 +170,11 @@
 
       const binary = atob(data.pdf);
       const bytes  = new Uint8Array(binary.length);
-      for (let i = 0; i < binary.length; i++) {
-        bytes[i] = binary.charCodeAt(i);
-      }
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
       const blob = new Blob([bytes], { type: "application/pdf" });
       const link = document.createElement("a");
       link.href  = URL.createObjectURL(blob);
-      link.download = "SOMLT_Certificate_" + student.name.replace(/ /g, "_") + ".pdf";
+      link.download = "SOMLT_2026_Advance_Course_Certificate_" + student.name.replace(/ /g, "_") + ".pdf";
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
