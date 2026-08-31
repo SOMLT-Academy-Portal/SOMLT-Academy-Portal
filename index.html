@@ -100,7 +100,7 @@
 </div>
 
 <script>
-  const SHEET_ID   = "1KPLQOYBDEfPWEA0g3965FliW5JfsX-vm4Rjc0H1iYyI";
+  const SHEET_ID   = "1mHrAaP6RKh39fHEfIYuMQHSgulMxHrGeQvvF1BalNxE";
   const API_KEY    = "AIzaSyBuqHSFUMVo9PzOebYz7XSTALXx4u5g3uM";
   const WEB_APP    = "https://script.google.com/macros/s/AKfycbxu4UU5cDaXilfmJFCJxNrX49LglxTboxagQ4rYAE1OwVRMsl-buiJfU7bLmCiPhAIMXg/exec";
   const SHEET_NAME = "ADMISSION LIST";
@@ -161,16 +161,13 @@
       const res = await fetch(url);
       const text = await res.text();
 
-      // Parse the JSON response
       let data;
       try { data = JSON.parse(text); }
       catch(e) { throw new Error("Unexpected server response. Please try again."); }
 
       if (data.error) throw new Error(data.error);
-
       if (!data.pdf) throw new Error("No certificate data returned. Please try again.");
 
-      // Convert base64 to binary and trigger download
       const binary = atob(data.pdf);
       const bytes  = new Uint8Array(binary.length);
       for (let i = 0; i < binary.length; i++) {
