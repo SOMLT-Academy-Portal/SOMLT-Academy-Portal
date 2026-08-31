@@ -91,47 +91,35 @@
 </div>
 <div class="footer">Having issues? Contact <a href="mailto:somlt.fwei@gmail.com">somlt.fwei@gmail.com</a></div>
 <script>
-  const SHEET_ID   = "1mHrAaP6RKh39fHEfIYuMQHSgulMxHrGeQvvF1BalNxE";
-  const API_KEY    = "AIzaSyBuqHSFUMVo9PzOebYz7XSTALXx4u5g3uM";
-  const WEB_APP    = "https://script.google.com/macros/s/AKfycbxu4UU5cDaXilfmJFCJxNrX49LglxTboxagQ4rYAE1OwVRMsl-buiJfU7bLmCiPhAIMXg/exec";
+  const SHEET_ID = "1mHrAaP6RKh39fHEfIYuMQHSgulMxHrGeQvvF1BalNxE";
+  const API_KEY = "AIzaSyBuqHSFUMVo9PzOebYz7XSTALXx4u5g3uM";
+  const WEB_APP = "https://script.google.com/macros/s/AKfycbxu4UU5cDaXilfmJFCJxNrX49LglxTboxagQ4rYAE1OwVRMsl-buiJfU7bLmCiPhAIMXg/exec";
   const SHEET_NAME = "GRADUATION LIST";
   let student = null;
   async function verify() {
-    const adm = document.getElementById("adm-input").value.trim();
-    const btn = document.getElementById("verify-btn");
+    const adm = document.getElementById("adm-input").value.trim(); const btn = document.getElementById("verify-btn");
     if (!adm) { showMsg("msg", "Please enter your admission number.", "error"); return; }
-    btn.disabled = true; btn.textContent = "Checking...";
-    showMsg("msg", "Verifying your record...", "info");
+    btn.disabled = true; btn.textContent = "Checking..."; showMsg("msg", "Verifying your record...", "info");
     try {
       const range = encodeURIComponent(SHEET_NAME + "!A:B");
       const url = `https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/${range}?key=${API_KEY}`;
-      const res = await fetch(url); const data = await res.json();
-      if (data.error) throw new Error(data.error.message);
-      const rows = (data.values || []).slice(1);
-      const match = rows.find(r => r[1] && r[1].trim().toLowerCase() === adm.toLowerCase());
-      if (match) {
-        student = { name: match[0].trim(), adm: match[1].trim() };
-        document.getElementById("c-name").textContent = student.name;
-        document.getElementById("c-adm").textContent = student.adm;
-        show("sec-confirm"); setStep(2);
-      } else showMsg("msg", "No record found. Please check your admission number or contact somlt.fwei@gmail.com.", "error");
+      const res = await fetch(url); const data = await res.json(); if (data.error) throw new Error(data.error.message);
+      const rows = (data.values || []).slice(1); const match = rows.find(r => r[1] && r[1].trim().toLowerCase() === adm.toLowerCase());
+      if (match) { student = { name: match[0].trim(), adm: match[1].trim() }; document.getElementById("c-name").textContent = student.name; document.getElementById("c-adm").textContent = student.adm; show("sec-confirm"); setStep(2); }
+      else showMsg("msg", "No record found. Please check your admission number or contact somlt.fwei@gmail.com.", "error");
     } catch (err) { showMsg("msg", "Error: " + err.message, "error"); }
     btn.disabled = false; btn.textContent = "✔ Verify & Continue";
   }
   function proceed() { document.getElementById("grad-fname").textContent = student.name.split(" ")[0]; show("sec-download"); setStep(3); }
   async function downloadCert() {
-    const btn = document.getElementById("dl-btn"); btn.disabled = true; btn.textContent = "Generating certificate...";
-    showMsg("dl-msg", "Please wait — generating your certificate. This may take 15–30 seconds.", "info");
+    const btn = document.getElementById("dl-btn"); btn.disabled = true; btn.textContent = "Generating certificate..."; showMsg("dl-msg", "Please wait — generating your certificate. This may take 15–30 seconds.", "info");
     try {
-      const url = `${WEB_APP}?name=${encodeURIComponent(student.name)}&adm=${encodeURIComponent(student.adm)}`;
-      const res = await fetch(url); const text = await res.text(); let data;
+      const url = `${WEB_APP}?name=${encodeURIComponent(student.name)}&adm=${encodeURIComponent(student.adm)}`; const res = await fetch(url); const text = await res.text(); let data;
       try { data = JSON.parse(text); } catch(e) { throw new Error("Unexpected server response. Please try again."); }
       if (data.error) throw new Error(data.error); if (!data.pdf) throw new Error("No certificate data returned. Please try again.");
-      const binary = atob(data.pdf); const bytes = new Uint8Array(binary.length);
-      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-      const blob = new Blob([bytes], { type: "application/pdf" }); const link = document.createElement("a");
-      link.href = URL.createObjectURL(blob); link.download = "SOMLT_2026_Advance_Course_Certificate_" + student.name.replace(/ /g, "_") + ".pdf";
-      document.body.appendChild(link); link.click(); document.body.removeChild(link); URL.revokeObjectURL(link.href);
+      const binary = atob(data.pdf); const bytes = new Uint8Array(binary.length); for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      const blob = new Blob([bytes], { type: "application/pdf" }); const link = document.createElement("a"); link.href = URL.createObjectURL(blob);
+      link.download = "SOMLT_2026_Advance_Course_Certificate_" + student.name.replace(/ /g, "_") + ".pdf"; document.body.appendChild(link); link.click(); document.body.removeChild(link); URL.revokeObjectURL(link.href);
       showMsg("dl-msg", "✅ Certificate downloaded successfully!", "success");
     } catch (err) { showMsg("dl-msg", "Error: " + err.message + " Please contact somlt.fwei@gmail.com.", "error"); }
     btn.disabled = false; btn.textContent = "⬇ Download My Certificate";
